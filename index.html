@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sanika · Premium Portfolio</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- AOS animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding-top: 70px;
+    }
+    :root {
+      --dark-bg: #0F172A;
+      --card-bg: #1E293B;
+      --primary: #3B82F6;
+      --accent: #06B6D4;
+      --text: #F8FAFC;
+      --gradient: linear-gradient(135deg, #3B82F6, #06B6D4);
+      --glass: rgba(30, 41, 59, 0.6);
+    }
+
+    /* ----- GLASS NAVBAR ----- */
+    .navbar-glass {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      padding: 0.4rem 0;
+    }
+    .navbar-glass .navbar-brand {
+      font-weight: 700;
+      font-size: 1.6rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    .navbar-glass .navbar-brand i { -webkit-text-fill-color: var(--accent); font-size: 1.8rem; }
+    .navbar-glass .nav-link {
+      color: rgba(248, 250, 252, 0.7);
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+      position: relative;
+      transition: color 0.3s ease;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .navbar-glass .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--gradient);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      border-radius: 10px;
+    }
+    .navbar-glass .nav-link:hover::after,
+    .navbar-glass .nav-link.active::after { width: 60%; }
+    .navbar-glass .nav-link:hover,
+    .navbar-glass .nav-link.active { color: #F8FAFC; }
+    .navbar-toggler {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.4rem 0.6rem;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+    .navbar-toggler:hover { border-color: var(--accent); background: rgba(6, 182, 212, 0.08); }
+    .navbar-toggler-icon { filter: brightness(0) invert(1); width: 1.4rem; height: 1.4rem; }
+
+    /* ----- LANGUAGE SELECTOR ----- */
+    .lang-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.2rem 0.6rem 0.2rem 0.8rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: border-color 0.3s ease;
+      margin-left: 0.3rem;
+    }
+    .lang-selector:hover { border-color: rgba(59, 130, 246, 0.3); }
+    .lang-selector i { color: var(--accent); font-size: 0.95rem; }
+    .lang-selector select {
+      background: transparent;
+      border: none;
+      color: rgba(248, 250, 252, 0.8);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.25rem 0.2rem;
+      cursor: pointer;
+      outline: none;
+      width: 80px;
+    }
+    .lang-selector select option { background: #1E293B; color: #F8FAFC; }
+
+    /* ----- SCROLL MARGIN ----- */
+    section { scroll-margin-top: 80px; }
+
+    /* ----- HERO SECTION ----- */
+    #home {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 1rem 0 3rem 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 50%, rgba(6, 182, 212, 0.06) 0%, transparent 60%);
+    }
+
+    /* ----- EGG SHAPE PROFILE ----- */
+    .profile-egg {
+      width: 300px;
+      height: 380px;
+      border-radius: 50% / 38%;
+      object-fit: cover;
+      border: 5px solid rgba(59, 130, 246, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      transition: all 0.5s ease;
+    }
+    .profile-egg:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 80px rgba(59, 130, 246, 0.35), 0 25px 60px rgba(0, 0, 0, 0.4);
+      border-color: var(--accent);
+    }
+
+    .hero-title { font-size: 3.2rem; font-weight: 700; line-height: 1.1; }
+    .hero-title .highlight {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .typing-text { font-size: 1.4rem; color: var(--accent); font-weight: 500; min-height: 3rem; }
+    .hero-desc {
+      color: rgba(248, 250, 252, 0.7);
+      font-size: 1.05rem;
+      max-width: 520px;
+      line-height: 1.8;
+    }
+    .btn-glow {
+      background: var(--gradient);
+      border: none;
+      padding: 0.7rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 25px rgba(59, 130, 246, 0.3);
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .btn-glow:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 40px rgba(59, 130, 246, 0.5);
+      color: #fff;
+    }
+    .btn-outline-glass {
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      padding: 0.7rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #F8FAFC;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .btn-outline-glass:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+    .social-hero a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(248, 250, 252, 0.6);
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      text-decoration: none;
+    }
+    .social-hero a:hover {
+      background: var(--gradient);
+      color: #fff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.25);
+    }
+
+    /* ----- SECTION TITLES ----- */
+    .section-title { font-size: 2.6rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .section-title span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-subtitle {
+      color: rgba(248, 250, 252, 0.5);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ----- GLASS CARD ----- */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      padding: 2rem 1.8rem;
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+    .glass-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(59, 130, 246, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ----- ABOUT SECTION (refined) ----- */
+    #about .about-text {
+      color: rgba(248, 250, 252, 0.75);
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+    #about .about-highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+    #about .about-stats {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    #about .about-stat-item {
+      background: rgba(255,255,255,0.03);
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    #about .about-stat-item i {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+    #about .about-stat-item span {
+      font-weight: 500;
+    }
+    #about .about-stat-item small {
+      color: rgba(248, 250, 252, 0.4);
+      font-size: 0.8rem;
+    }
+    .about-egg-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+    .about-egg-wrap .profile-egg {
+      width: 260px;
+      height: 330px;
+    }
+
+    /* ----- SKILLS ----- */
+    .skill-item { margin-bottom: 1.2rem; }
+    .skill-item .skill-name {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+    .skill-item .progress {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+    .skill-item .progress-bar {
+      background: var(--gradient);
+      border-radius: 50px;
+      width: 0%;
+      transition: width 1.5s ease;
+    }
+
+    /* ----- PROJECT CARDS ----- */
+    .project-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(59, 130, 246, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+    }
+    .project-card .card-body { padding: 1.5rem; }
+    .project-card .card-body h5 { font-weight: 600; }
+    .project-card .card-body p { color: rgba(248, 250, 252, 0.6); font-size: 0.95rem; }
+
+    .btn-sm-glow {
+      background: var(--gradient);
+      border: none;
+      padding: 0.3rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .btn-sm-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+      color: #fff;
+    }
+    .btn-sm-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.3rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(248, 250, 252, 0.7);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .btn-sm-outline:hover {
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ----- CERTIFICATE CARD ----- */
+    .cert-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      height: 100%;
+    }
+    .cert-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+    .cert-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+    }
+    .cert-card .card-body { padding: 1.2rem 1.5rem; }
+    .cert-card .card-body h6 { font-weight: 600; }
+
+    /* ----- EDUCATION CARD ----- */
+    .edu-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+    .edu-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(59, 130, 246, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+    .edu-card .edu-icon { font-size: 2.2rem; color: var(--accent); margin-bottom: 0.8rem; }
+    .edu-card h4 { font-weight: 700; font-size: 1.5rem; }
+    .edu-card h6 {
+      font-size: 1rem;
+      color: var(--accent);
+      background: rgba(6, 182, 212, 0.1);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+    }
+    .edu-card .edu-mark {
+      font-weight: 700;
+      font-size: 1.4rem;
+      background: var(--gradient);
+      color: #fff;
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      display: inline-block;
+    }
+    .edu-card .edu-mark.pursuing { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+
+    /* ----- CONTACT ----- */
+    .contact-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
+      padding: 2.5rem;
+    }
+    .form-control-glass {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 0.8rem 1.2rem;
+      color: #F8FAFC;
+      transition: all 0.3s ease;
+    }
+    .form-control-glass:focus {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+      color: #F8FAFC;
+    }
+    .form-control-glass::placeholder { color: rgba(248, 250, 252, 0.3); }
+    .form-control-glass.is-invalid { border-color: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15); }
+    .invalid-feedback-custom { color: #f87171; font-size: 0.8rem; margin-top: 0.2rem; display: none; }
+    .invalid-feedback-custom.show { display: block; }
+
+    /* ----- CAPTCHA ----- */
+    .captcha-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.6rem 1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .captcha-box {
+      background: #1E293B;
+      padding: 0.5rem 1.2rem;
+      border-radius: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: #06B6D4;
+      user-select: none;
+      min-width: 120px;
+      text-align: center;
+    }
+    .captcha-refresh {
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      color: #F8FAFC;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .captcha-refresh:hover { background: rgba(59, 130, 246, 0.2); transform: rotate(45deg); }
+    .captcha-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
+      color: #F8FAFC;
+      width: 130px;
+      outline: none;
+      transition: 0.3s;
+    }
+    .captcha-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+    .captcha-input.is-invalid { border-color: #f87171; }
+
+    /* ----- FOOTER ----- */
+    .footer-premium {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 2px solid transparent;
+      border-image: var(--gradient) 1;
+      padding: 2rem 0 1.2rem;
+      margin-top: 1.5rem;
+      text-align: left;
+    }
+    .footer-premium .footer-heading {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #F8FAFC;
+      margin-bottom: 0.8rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .footer-premium .footer-heading::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30px;
+      height: 2px;
+      background: var(--gradient);
+      border-radius: 10px;
+    }
+    .footer-premium .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-premium .footer-links li { margin-bottom: 0.3rem; }
+    .footer-premium .footer-links a {
+      color: rgba(248, 250, 252, 0.5);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .footer-premium .footer-links a:hover { color: var(--accent); }
+    .footer-premium .footer-contact p {
+      color: rgba(248, 250, 252, 0.5);
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .footer-premium .footer-contact i { color: var(--accent); width: 20px; }
+    .footer-premium .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(248, 250, 252, 0.5);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .footer-premium .social-link:hover {
+      background: var(--gradient);
+      color: #fff;
+      transform: translateY(-4px);
+    }
+    .footer-premium .footer-divider {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+      margin: 1.2rem 0 0.8rem;
+    }
+    .footer-premium .copyright {
+      color: rgba(248, 250, 252, 0.3);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .footer-premium .copyright strong { color: rgba(248, 250, 252, 0.6); }
+
+    /* ----- BACK TO TOP ----- */
+    .btt-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gradient);
+      border: none;
+      color: #fff;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+      transition: all 0.3s ease;
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      cursor: pointer;
+    }
+    .btt-btn.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .btt-btn:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 12px 40px rgba(59, 130, 246, 0.5); }
+
+    /* ----- WHATSAPP FLOAT ----- */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      z-index: 999;
+      background: #25D366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.3);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: white;
+      font-size: 2rem;
+    }
+    .whatsapp-float:hover { transform: scale(1.08); box-shadow: 0 12px 36px rgba(37, 211, 102, 0.4); color: white; }
+    .whatsapp-float .tooltip-text {
+      visibility: hidden;
+      width: 120px;
+      background: #1E293B;
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      padding: 6px 10px;
+      position: absolute;
+      z-index: 1;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      font-weight: 500;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .whatsapp-float .tooltip-text::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: #1E293B;
+    }
+    .whatsapp-float:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+    /* ----- MODAL PREVIEW IMAGE ----- */
+    .modal-preview-img {
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 991.98px) {
+      .hero-title { font-size: 2.5rem; }
+      .profile-egg { width: 220px; height: 280px; }
+      #home .row { text-align: center; }
+      .hero-desc { margin: 0 auto; }
+      .navbar-glass .nav-link { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+      .lang-selector { margin: 0.3rem auto 0; width: fit-content; }
+      .footer-premium { text-align: center; }
+      .footer-premium .footer-heading::after { left: 50%; transform: translateX(-50%); }
+      .footer-premium .footer-contact p { justify-content: center; }
+      .about-egg-wrap .profile-egg { width: 200px; height: 260px; }
+    }
+    @media (max-width: 576px) {
+      .hero-title { font-size: 2rem; }
+      .profile-egg { width: 170px; height: 220px; }
+      .section-title { font-size: 2rem; }
+      .navbar-glass .navbar-brand { font-size: 1.3rem; }
+      .lang-selector select { width: 70px; font-size: 0.8rem; }
+      .whatsapp-float { width: 52px; height: 52px; font-size: 1.7rem; bottom: 20px; left: 20px; }
+      .btt-btn { width: 46px; height: 46px; font-size: 1.3rem; bottom: 20px; right: 20px; }
+      .captcha-wrapper { flex-direction: column; align-items: stretch; }
+      .captcha-input { width: 100%; }
+      .footer-premium { padding: 1.5rem 0 0.8rem; }
+      .about-egg-wrap .profile-egg { width: 160px; height: 210px; }
+    }
+    @media (max-width: 480px) {
+      .g-recaptcha { transform: scale(0.77); transform-origin: 0 0; }
+    }
+
+    /* resume modal image */
+    .resume-modal-img {
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+    .resume-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1E293B;
+      border-radius: 16px;
+      min-height: 400px;
+      color: rgba(248, 250, 252, 0.3);
+      font-size: 1.2rem;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .resume-placeholder i { font-size: 4rem; color: rgba(248, 250, 252, 0.1); }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#home"><i class="bi bi-code-square me-2"></i><span data-i18n="brand">Sanika</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="#home" data-i18n="nav.home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav.about">About Me</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education" data-i18n="nav.education">Education</a></li>
+        <li class="nav-item"><a class="nav-link" href="#certificates" data-i18n="nav.certificates">Certificates</a></li>
+        <li class="nav-item"><a class="nav-link" href="#resume" data-i18n="nav.resume">Resume</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li class="nav-item">
+          <div class="lang-selector">
+            <i class="bi bi-globe2"></i>
+            <select id="langSelect" aria-label="Language">
+              <option value="en">English</option>
+              <option value="hi">हिंदी</option>
+              <option value="mr">मराठी</option>
+            </select>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HOME ========== -->
+<section id="home">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 order-lg-1 order-2" data-aos="fade-right">
+        <p class="text-accent" style="color:var(--accent); font-weight:500;" data-i18n="hero.welcome">👋 Welcome to my portfolio</p>
+        <h1 class="hero-title"><span data-i18n="hero.i_am">I'm</span> <span class="highlight" data-i18n="hero.name">Sanika Babar</span></h1>
+        <div class="typing-text" id="typingText"></div>
+        <p class="hero-desc" data-i18n="hero.desc">Computer Engineering student passionate about web development, programming, and building innovative digital solutions.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#contact" class="btn-glow" data-i18n="hero.hire_me"><i class="bi bi-envelope me-2"></i>Hire Me</a>
+          <button class="btn-outline-glass" data-bs-toggle="modal" data-bs-target="#resumeModal" data-i18n="hero.view_resume"><i class="bi bi-eye me-2"></i>View Resume</button>
+        </div>
+        <div class="social-hero mt-4 d-flex gap-3">
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-5 order-lg-2 order-1 text-center" data-aos="fade-left">
+        <img src="images/sanika.jpeg" alt="Sanika Babar" class="profile-egg"
+          onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22380%22 viewBox=%220 0 300 380%22%3E%3Cellipse cx=%22150%22 cy=%22190%22 rx=%22140%22 ry=%22170%22 fill=%22%231E293B%22 /%3E%3Ctext x=%22150%22 y=%22180%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2240%22 font-weight=%22700%22 fill=%22%233B82F6%22%3ESB%3C/text%3E%3Ctext x=%22150%22 y=%22220%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2218%22 fill=%22%23F8FAFC%22 opacity=%220.6%22%3ESanika%3C/text%3E%3C/svg%3E'" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT (Attractive & Refined) ========== -->
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <h2 class="section-title"><span data-i18n="about.title">About</span> <span data-i18n="about.me">Me</span></h2>
+      <p class="section-subtitle" data-i18n="about.sub">Know me better</p>
+    </div>
+    <div class="row align-items-center g-5 mt-2">
+      <div class="col-lg-5 text-center" data-aos="fade-right">
+        <div class="about-egg-wrap">
+          <img src="images/sanika.jpeg" alt="About" class="profile-egg"
+            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22330%22 viewBox=%220 0 260 330%22%3E%3Cellipse cx=%22130%22 cy=%22165%22 rx=%22120%22 ry=%22150%22 fill=%22%231E293B%22 /%3E%3Ctext x=%22130%22 y=%22160%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2236%22 font-weight=%22700%22 fill=%22%2306B6D4%22%3ESB%3C/text%3E%3Ctext x=%22130%22 y=%22195%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2216%22 fill=%22%23F8FAFC%22 opacity=%220.6%22%3ESanika%3C/text%3E%3C/svg%3E'" />
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <h4 style="font-weight:600; font-size:1.8rem;" data-i18n="about.heading">Computer Engineering Student</h4>
+        <p class="about-text" data-i18n="about.desc">
+          I am <span class="about-highlight">Sanika Ramesh Babar</span> — a passionate diploma student with a strong foundation in 
+          <span class="about-highlight">web development</span>, <span class="about-highlight">programming</span>, and 
+          <span class="about-highlight">problem-solving</span>. I love crafting clean, responsive interfaces and enjoy 
+          collaborating on projects that make a real impact.
+        </p>
+        <div class="about-stats">
+          <div class="about-stat-item">
+            <i class="bi bi-code-square"></i>
+            <div><span>5+</span> <small>Projects</small></div>
+          </div>
+          <div class="about-stat-item">
+            <i class="bi bi-award"></i>
+            <div><span>3</span> <small>Certificates</small></div>
+          </div>
+          <div class="about-stat-item">
+            <i class="bi bi-mortarboard"></i>
+            <div><span>89%</span> <small>Avg. Score</small></div>
+          </div>
+        </div>
+        <div class="row g-3 mt-3">
+          <div class="col-sm-6">
+            <div class="glass-card" style="padding:1rem 1.2rem;">
+              <i class="bi bi-mortarboard" style="color:var(--accent);"></i>
+              <span style="font-weight:500; display:block;" data-i18n="about.edu1">Diploma in CO</span>
+              <span style="color:rgba(248,250,252,0.5); font-size:0.9rem;" data-i18n="about.edu1_date">2023 – 2026</span>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="glass-card" style="padding:1rem 1.2rem;">
+              <i class="bi bi-geo-alt" style="color:var(--accent);"></i>
+              <span style="font-weight:500; display:block;" data-i18n="about.location">Maharashtra, India</span>
+              <span style="color:rgba(248,250,252,0.5); font-size:0.9rem;" data-i18n="about.city">Solapur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SKILLS ========== -->
+<section id="skills" class="py-5" style="background:rgba(255,255,255,0.02);">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <h2 class="section-title"><span data-i18n="skills.title">My</span> <span data-i18n="skills.skills">Skills</span></h2>
+      <p class="section-subtitle" data-i18n="skills.sub">Frontend Technologies</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="glass-card">
+          <h5 style="font-weight:600; margin-bottom:1.5rem;"><i class="bi bi-braces me-2" style="color:var(--accent);"></i><span data-i18n="skills.core">Core Frontend</span></h5>
+          <div class="skill-item"><div class="skill-name"><span data-i18n="skills.html">HTML5</span><span>90%</span></div><div class="progress"><div class="progress-bar" style="width:90%;"></div></div></div>
+          <div class="skill-item"><div class="skill-name"><span data-i18n="skills.css">CSS3</span><span>85%</span></div><div class="progress"><div class="progress-bar" style="width:85%;"></div></div></div>
+          <div class="skill-item"><div class="skill-name"><span data-i18n="skills.js">JavaScript</span><span>78%</span></div><div class="progress"><div class="progress-bar" style="width:78%;"></div></div></div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass-card">
+          <h5 style="font-weight:600; margin-bottom:1.5rem;"><i class="bi bi-bootstrap me-2" style="color:var(--accent);"></i><span data-i18n="skills.frameworks">Frameworks &amp; Tools</span></h5>
+          <div class="skill-item"><div class="skill-name"><span data-i18n="skills.bootstrap">Bootstrap 5</span><span>88%</span></div><div class="progress"><div class="progress-bar" style="width:88%;"></div></div></div>
+          <div class="skill-item"><div class="skill-name"><span data-i18n="skills.responsive">Responsive Web Design</span><span>85%</span></div><div class="progress"><div class="progress-bar" style="width:85%;"></div></div></div>
+          <div class="skill-item"><div class="skill-name"><span data-i18n="skills.git">Git &amp; GitHub</span><span>65%</span></div><div class="progress"><div class="progress-bar" style="width:65%;"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJECTS ========== -->
+<section id="projects" class="py-5">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <h2 class="section-title"><span data-i18n="projects.title">My</span> <span data-i18n="projects.projects">Projects</span></h2>
+      <p class="section-subtitle" data-i18n="projects.sub">Some of my work</p>
+    </div>
+    <div class="row g-4">
+      <!-- Project 1 -->
+      <div class="col-md-4" data-aos="flip-up">
+        <div class="project-card">
+          <img src="images/student.png" alt="Student Form" onclick="openPreviewModal('images/student.png','Student Registration')"
+            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22 viewBox=%220 0 400 200%22%3E%3Crect width=%22400%22 height=%22200%22 fill=%22%231E293B%22 /%3E%3Ctext x=%22200%22 y=%2295%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2224%22 font-weight=%22600%22 fill=%22%233B82F6%22%3EStudent Form%3C/text%3E%3Ctext x=%22200%22 y=%22135%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2214%22 fill=%22%23F8FAFC%22 opacity=%220.6%22%3EHTML · CSS · JS%3C/text%3E%3C/svg%3E'" />
+          <div class="card-body">
+            <h5 data-i18n="projects.p1_title">Student Registration</h5>
+            <p data-i18n="projects.p1_desc">HTML, CSS, JS with local storage</p>
+            <div class="d-flex gap-2">
+              <button class="btn-sm-glow" onclick="openPreviewModal('images/student.png','Student Registration')"><i class="bi bi-eye"></i> <span data-i18n="projects.view">View</span></button>
+              <button class="btn-sm-outline" onclick="downloadProject('Student Registration')"><i class="bi bi-download"></i> <span data-i18n="projects.code">Code</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Project 2 -->
+      <div class="col-md-4" data-aos="flip-up" data-aos-delay="100">
+        <div class="project-card">
+          <img src="images/calculator.png" alt="Calculator" onclick="openPreviewModal('images/calculator.png','Calculator')"
+            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22 viewBox=%220 0 400 200%22%3E%3Crect width=%22400%22 height=%22200%22 fill=%22%231E293B%22 /%3E%3Ctext x=%22200%22 y=%2295%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2224%22 font-weight=%22600%22 fill=%22%2306B6D4%22%3ECalculator%3C/text%3E%3Ctext x=%22200%22 y=%22135%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2214%22 fill=%22%23F8FAFC%22 opacity=%220.6%22%3EInteractive · History%3C/text%3E%3C/svg%3E'" />
+          <div class="card-body">
+            <h5 data-i18n="projects.p2_title">Simple Calculator</h5>
+            <p data-i18n="projects.p2_desc">Interactive calculator with history</p>
+            <div class="d-flex gap-2">
+              <button class="btn-sm-glow" onclick="openPreviewModal('images/calculator.png','Calculator')"><i class="bi bi-eye"></i> <span data-i18n="projects.view">View</span></button>
+              <button class="btn-sm-outline" onclick="downloadProject('Calculator')"><i class="bi bi-download"></i> <span data-i18n="projects.code">Code</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Project 3 -->
+      <div class="col-md-4" data-aos="flip-up" data-aos-delay="200">
+        <div class="project-card">
+          <img src="images/discount.png" alt="Discount" onclick="openPreviewModal('images/discount.png','Discount Calculator')"
+            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22200%22 viewBox=%220 0 400 200%22%3E%3Crect width=%22400%22 height=%22200%22 fill=%22%231E293B%22 /%3E%3Ctext x=%22200%22 y=%2295%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2224%22 font-weight=%22600%22 fill=%22%23F59E0B%22%3EDiscount Tool%3C/text%3E%3Ctext x=%22200%22 y=%22135%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2214%22 fill=%22%23F8FAFC%22 opacity=%220.6%22%3EPercentage · Fixed Amount%3C/text%3E%3C/svg%3E'" />
+          <div class="card-body">
+            <h5 data-i18n="projects.p3_title">Discount Calculator</h5>
+            <p data-i18n="projects.p3_desc">Percentage & fixed discount logic</p>
+            <div class="d-flex gap-2">
+              <button class="btn-sm-glow" onclick="openPreviewModal('images/discount.png','Discount Calculator')"><i class="bi bi-eye"></i> <span data-i18n="projects.view">View</span></button>
+              <button class="btn-sm-outline" onclick="downloadProject('Discount Calculator')"><i class="bi bi-download"></i> <span data-i18n="projects.code">Code</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EDUCATION ========== -->
+<section id="education" class="py-5" style="background:rgba(255,255,255,0.02);">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <h2 class="section-title"><span data-i18n="education.title">My</span> <span data-i18n="education.education">Education</span></h2>
+      <p class="section-subtitle" data-i18n="education.sub">Academic journey</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6" data-aos="fade-up">
+        <div class="edu-card">
+          <div class="edu-icon"><i class="bi bi-book-fill"></i></div>
+          <h4 data-i18n="edu.ssc">SSC</h4>
+          <h6 data-i18n="edu.ssc_std">10<sup>th</sup> Standard</h6>
+          <p style="color:rgba(248,250,252,0.5);" data-i18n="edu.ssc_board">Maharashtra State Board</p>
+          <div class="edu-mark">92%</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="edu-card">
+          <div class="edu-icon"><i class="bi bi-award-fill"></i></div>
+          <h4 data-i18n="edu.diploma">Diploma</h4>
+          <h6 data-i18n="edu.dip1">1<sup>st</sup> Year</h6>
+          <p style="color:rgba(248,250,252,0.5);" data-i18n="edu.dip1_branch">Computer Engineering</p>
+          <div class="edu-mark">89.29%</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="edu-card">
+          <div class="edu-icon"><i class="bi bi-laptop-fill"></i></div>
+          <h4 data-i18n="edu.diploma">Diploma</h4>
+          <h6 data-i18n="edu.dip2">2<sup>nd</sup> Year</h6>
+          <p style="color:rgba(248,250,252,0.5);" data-i18n="edu.dip2_branch">Computer Engineering</p>
+          <div class="edu-mark">84.94%</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="edu-card">
+          <div class="edu-icon"><i class="bi bi-mortarboard-fill"></i></div>
+          <h4 data-i18n="edu.diploma">Diploma</h4>
+          <h6 data-i18n="edu.dip3">3<sup>rd</sup> Year</h6>
+          <p style="color:rgba(248,250,252,0.5);" data-i18n="edu.dip3_branch">Computer Engineering</p>
+          <div class="edu-mark pursuing" data-i18n="edu.pursuing">Pursuing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CERTIFICATES ========== -->
+<section id="certificates" class="py-5">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <h2 class="section-title"><span data-i18n="cert.title">My</span> <span data-i18n="cert.certificates">Certificates</span></h2>
+      <p class="section-subtitle" data-i18n="cert.sub">Click to preview</p>
+    </div>
+    <div class="row g-4">
+      <!-- Cert 1 -->
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="cert-card" onclick="openPreviewModal('images/AI&ml.jpeg','AI Workshop')">
+          <img src="images/AI&ml.jpeg" alt="AI Workshop"
+            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22180%22 viewBox=%220 0 400 180%22%3E%3Crect width=%22400%22 height=%22180%22 fill=%22%231E293B%22 /%3E%3Ctext x=%22200%22 y=%2285%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2222%22 font-weight=%22600%22 fill=%22%233B82F6%22%3EAI Workshop%3C/text%3E%3Ctext x=%22200%22 y=%22120%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2212%22 fill=%22%23F8FAFC%22 opacity=%220.5%22%3ETechLearn Academy%3C/text%3E%3C/svg%3E'" />
+          <div class="card-body">
+            <h6 data-i18n="cert.c1_title">AI Workshop</h6>
+            <p style="color:rgba(248,250,252,0.5); font-size:0.85rem;" data-i18n="cert.c1_desc">Completed hands-on AI fundamentals workshop.</p>
+            <div class="d-flex gap-2 mt-2">
+              <button class="btn-sm-glow" onclick="event.stopPropagation();openPreviewModal('images/AI&ml.jpeg','AI Workshop')"><i class="bi bi-eye"></i> <span data-i18n="cert.view">View</span></button>
+              <button class="btn-sm-outline" onclick="event.stopPropagation();downloadProject('AI Workshop Certificate')"><i class="bi bi-download"></i> <span data-i18n="cert.download">Download</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Cert 2 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+        <div class="cert-card" onclick="openPreviewModal('images/c program.jpeg','C Programming')">
+          <img src="images/c program.jpeg" alt="C Programming"
+            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22180%22 viewBox=%220 0 400 180%22%3E%3Crect width=%22400%22 height=%22180%22 fill=%22%231E293B%22 /%3E%3Ctext x=%22200%22 y=%2285%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2222%22 font-weight=%22600%22 fill=%22%2306B6D4%22%3EC Programming%3C/text%3E%3Ctext x=%22200%22 y=%22120%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2212%22 fill=%22%23F8FAFC%22 opacity=%220.5%22%3ECodeMaster Academy%3C/text%3E%3C/svg%3E'" />
+          <div class="card-body">
+            <h6 data-i18n="cert.c2_title">Programming in C</h6>
+            <p style="color:rgba(248,250,252,0.5); font-size:0.85rem;" data-i18n="cert.c2_desc">Certified in C programming with data structures.</p>
+            <div class="d-flex gap-2 mt-2">
+              <button class="btn-sm-glow" onclick="event.stopPropagation();openPreviewModal('images/c program.jpeg','C Programming')"><i class="bi bi-eye"></i> <span data-i18n="cert.view">View</span></button>
+              <button class="btn-sm-outline" onclick="event.stopPropagation();downloadProject('C Programming Certificate')"><i class="bi bi-download"></i> <span data-i18n="cert.download">Download</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Cert 3 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="cert-card" onclick="openPreviewModal('images/10th.jpeg','Math 1st Prize')">
+          <img src="images/10th.jpeg" alt="Math Prize"
+            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22180%22 viewBox=%220 0 400 180%22%3E%3Crect width=%22400%22 height=%22180%22 fill=%22%231E293B%22 /%3E%3Ctext x=%22200%22 y=%2285%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2222%22 font-weight=%22600%22 fill=%22%23F59E0B%22%3EMath 1st Prize%3C/text%3E%3Ctext x=%22200%22 y=%22120%22 text-anchor=%22middle%22 font-family=%22Inter, sans-serif%22 font-size=%2212%22 fill=%22%23F8FAFC%22 opacity=%220.5%22%3EMSBTE Olympiad%3C/text%3E%3C/svg%3E'" />
+          <div class="card-body">
+            <h6 data-i18n="cert.c3_title">Mathematics 1st Prize</h6>
+            <p style="color:rgba(248,250,252,0.5); font-size:0.85rem;" data-i18n="cert.c3_desc">Won 1st prize in state-level math competition.</p>
+            <div class="d-flex gap-2 mt-2">
+              <button class="btn-sm-glow" onclick="event.stopPropagation();openPreviewModal('images/10th.jpeg','Math 1st Prize')"><i class="bi bi-eye"></i> <span data-i18n="cert.view">View</span></button>
+              <button class="btn-sm-outline" onclick="event.stopPropagation();downloadProject('Math Prize Certificate')"><i class="bi bi-download"></i> <span data-i18n="cert.download">Download</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RESUME ========== -->
+<section id="resume" class="py-5">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <h2 class="section-title"><span data-i18n="resume.title">My</span> <span data-i18n="resume.resume">Resume</span></h2>
+      <p class="section-subtitle" data-i18n="resume.sub">View or download my resume</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-md-6" data-aos="zoom-in">
+        <div class="glass-card text-center">
+          <i class="bi bi-file-earmark-pdf" style="font-size:3rem; color:var(--accent);"></i>
+          <h5 class="mt-3" data-i18n="resume.name">Sanika Babar · Resume</h5>
+          <p style="color:rgba(248,250,252,0.5);" data-i18n="resume.degree">Diploma in Computer Engineering</p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap mt-3">
+            <button class="btn-glow" style="padding:0.6rem 1.8rem;" data-bs-toggle="modal" data-bs-target="#resumeModal">
+              <i class="bi bi-eye me-2"></i><span data-i18n="resume.view">View</span>
+            </button>
+            <a href="resume1.png" class="btn-glow" style="padding:0.6rem 1.8rem;" download>
+              <i class="bi bi-download me-2"></i><span data-i18n="resume.download">Download Resume PDF</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" class="py-5" style="background:rgba(255,255,255,0.02);">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <h2 class="section-title"><span data-i18n="contact.title">Contact</span> <span data-i18n="contact.me">me</span></h2>
+      <p class="section-subtitle" data-i18n="contact.sub">Let's work together</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="glass-card">
+          <h5 style="font-weight:600;"><i class="bi bi-envelope me-2" style="color:var(--accent);"></i><span data-i18n="contact.info">Contact Info</span></h5>
+          <div class="mt-4">
+            <p><i class="bi bi-geo-alt me-3" style="color:var(--accent);"></i><span data-i18n="contact.address">A/P-Dongargaon, Tal-Sangola, Solapur</span></p>
+            <p><i class="bi bi-envelope me-3" style="color:var(--accent);"></i>sanika@example.com</p>
+            <p><i class="bi bi-phone me-3" style="color:var(--accent);"></i>+91 99999 99999</p>
+          </div>
+          <hr style="border-color:rgba(255,255,255,0.06);" />
+          <div class="d-flex gap-3">
+            <a href="#" class="social-link" style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.04);align-items:center;justify-content:center;color:rgba(248,250,252,0.5);text-decoration:none;"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link" style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.04);align-items:center;justify-content:center;color:rgba(248,250,252,0.5);text-decoration:none;"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-link" style="display:inline-flex;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.04);align-items:center;justify-content:center;color:rgba(248,250,252,0.5);text-decoration:none;"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="contact-card">
+          <form id="contactForm" onsubmit="return handleContactSubmit(event)">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" id="contactName" class="form-control form-control-glass" placeholder="Your Name" required data-i18n-placeholder="contact.name_placeholder"/>
+                <div class="invalid-feedback-custom" id="nameError" data-i18n="contact.name_error">Please enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <input type="email" id="contactEmail" class="form-control form-control-glass" placeholder="Your Email" required data-i18n-placeholder="contact.email_placeholder"/>
+                <div class="invalid-feedback-custom" id="emailError" data-i18n="contact.email_error">Please enter a valid email.</div>
+              </div>
+              <div class="col-12">
+                <input type="text" id="contactSubject" class="form-control form-control-glass" placeholder="Subject" data-i18n-placeholder="contact.subject_placeholder"/>
+              </div>
+              <div class="col-12">
+                <textarea id="contactMessage" class="form-control form-control-glass" rows="4" placeholder="Your Message" required data-i18n-placeholder="contact.message_placeholder"></textarea>
+                <div class="invalid-feedback-custom" id="messageError" data-i18n="contact.message_error">Please enter your message.</div>
+              </div>
+              <div class="col-12">
+                <div class="captcha-wrapper">
+                  <span style="color:rgba(248,250,252,0.5); font-size:0.85rem;" data-i18n="contact.captcha_label">Verify you're human:</span>
+                  <div class="captcha-box" id="captchaDisplay"></div>
+                  <button type="button" class="captcha-refresh" id="captchaRefresh" aria-label="Refresh CAPTCHA">
+                    <i class="bi bi-arrow-clockwise"></i>
+                  </button>
+                  <input type="text" id="captchaInput" class="captcha-input" placeholder="Enter code" autocomplete="off" data-i18n-placeholder="contact.captcha_placeholder"/>
+                  <div class="invalid-feedback-custom" id="captchaError" data-i18n="contact.captcha_error">Incorrect CAPTCHA. Please try again.</div>
+                </div>
+                <div id="formStatus" class="mt-3 text-center" style="font-weight:500;"></div>
+                <div class="mt-3"><button type="submit" class="btn-glow w-100" style="padding:0.8rem;"><i class="bi bi-send me-2"></i><span data-i18n="contact.send">Send Message</span></button></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer-premium">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-lg-4 col-md-6">
+        <h5 class="footer-heading" data-i18n="footer.brand">Sanika Babar</h5>
+        <p style="color:rgba(248,250,252,0.4); font-size:0.9rem; line-height:1.8; max-width:400px;" data-i18n="footer.desc">
+          Computer Engineering student passionate about web development, programming, and building innovative digital solutions.
+        </p>
+        <div class="d-flex gap-2 social-links mt-2">
+          <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-github"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5 class="footer-heading" data-i18n="footer.quick_links">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="#home" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" data-i18n="nav.about">About Me</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#certificates" data-i18n="nav.certificates">Certificates</a></li>
+          <li><a href="#resume" data-i18n="nav.resume">Resume</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <h5 class="footer-heading" data-i18n="footer.get_in_touch">Get In Touch</h5>
+        <div class="footer-contact">
+          <p><i class="bi bi-geo-alt"></i><span data-i18n="contact.address">A/P-Dongargaon, Tal-Sangola, Solapur</span></p>
+          <p><i class="bi bi-envelope"></i>sanika@example.com</p>
+          <p><i class="bi bi-phone"></i>+91 99999 99999</p>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider" />
+    <div class="row">
+      <div class="col-12 text-center">
+        <p class="copyright"><span data-i18n="footer.copyright">&copy; 2026 <strong>Sanika Babar</strong>. All rights reserved.</span> &nbsp;|&nbsp; <span data-i18n="footer.made_with">Made with <i class="bi bi-heart-fill" style="color:var(--accent);"></i> by Sanika</span></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== BACK TO TOP ========== -->
+<button class="btt-btn" id="backToTopBtn" aria-label="Back to top">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- ========== WHATSAPP FLOAT ========== -->
+<a href="https://wa.me/919999999999?text=Hello%20Sanika%2C%20I%20saw%20your%20portfolio!" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+  <span class="tooltip-text" data-i18n="whatsapp.tooltip">Chat with Me</span>
+</a>
+
+<!-- ========== RESUME MODAL ========== -->
+<div class="modal fade" id="resumeModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 28px; background: #0F172A; border: 1px solid rgba(255,255,255,0.06);">
+      <div class="modal-header border-0" style="padding: 1rem 1.5rem 0;">
+        <h5 class="modal-title fw-bold text-white"><i class="bi bi-file-earmark-pdf me-2" style="color:var(--accent);"></i><span data-i18n="resume.modal_title">Resume Preview</span></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="padding: 1rem 1.5rem 1.5rem;">
+        <div style="width: 100%; height: 70vh; border-radius: 16px; overflow: hidden; background: #1E293B;">
+          <iframe id="resumeIframe" src="resume1.png" style="width: 100%; height: 100%; border: none; border-radius: 16px;" loading="lazy"></iframe>
+        </div>
+        <div class="d-flex justify-content-center gap-3 mt-3">
+          <a href="resume1.png" class="btn-glow" style="padding:0.6rem 2rem;" download>
+            <i class="bi bi-download me-2"></i><span data-i18n="resume.download_pdf">Download PDF</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== IMAGE PREVIEW MODAL (reusable for projects & certificates) ========== -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 28px; background: #0F172A; border: 1px solid rgba(255,255,255,0.06);">
+      <div class="modal-header border-0" style="padding: 1rem 1.5rem 0;">
+        <h5 class="modal-title fw-bold text-white" id="imagePreviewTitle"><i class="bi bi-image me-2" style="color:var(--accent);"></i>Preview</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="padding: 1rem 1.5rem 1.5rem; display:flex; align-items:center; justify-content:center;">
+        <img id="imagePreviewSrc" src="" alt="Preview" class="modal-preview-img" style="max-height:80vh;" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SCRIPTS ========== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+  // ---- AOS ----
+  AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 60 });
+
+  // ---- Typing Effect ----
+  const roles = ['Web Developer', 'Computer Engineer', 'Creative Thinker', 'Problem Solver'];
+  let roleIndex = 0, charIndex = 0, isDeleting = false;
+  const typingEl = document.getElementById('typingText');
+  function typeEffect() {
+    const currentRole = roles[roleIndex];
+    if (isDeleting) {
+      typingEl.textContent = currentRole.substring(0, charIndex--);
+      if (charIndex < 0) { isDeleting = false; roleIndex = (roleIndex + 1) % roles.length; setTimeout(typeEffect, 400); return; }
+      setTimeout(typeEffect, 60);
+    } else {
+      typingEl.textContent = currentRole.substring(0, charIndex++);
+      if (charIndex > currentRole.length) { isDeleting = true; setTimeout(typeEffect, 1500); return; }
+      setTimeout(typeEffect, 100);
+    }
+  }
+  typeEffect();
+
+  // ---- Back to Top ----
+  const bttBtn = document.getElementById('backToTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) bttBtn.classList.add('show');
+    else bttBtn.classList.remove('show');
+  });
+  bttBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ---- Download Project / Certificate (simulated) ----
+  function downloadProject(name) { alert(`📥 Downloading "${name}" (simulated)`); }
+
+  // ---- Open Preview Modal (projects & certificates) ----
+  function openPreviewModal(src, title) {
+    const modal = new bootstrap.Modal(document.getElementById('imagePreviewModal'));
+    document.getElementById('imagePreviewSrc').src = src;
+    document.getElementById('imagePreviewTitle').innerHTML = `<i class="bi bi-image me-2" style="color:var(--accent);"></i>${title || 'Preview'}`;
+    modal.show();
+  }
+
+  // ---- Navbar active link + auto close mobile ----
+  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+  const navbarCollapse = document.getElementById('navbarNav');
+  const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      if (navbarCollapse.classList.contains('show')) bsCollapse.hide();
+      navLinks.forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 100;
+      if (window.scrollY >= top) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+
+  // ---- CAPTCHA ----
+  let currentCaptcha = '';
+  function generateCaptcha() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+    return code;
+  }
+  function renderCaptcha() {
+    currentCaptcha = generateCaptcha();
+    document.getElementById('captchaDisplay').textContent = currentCaptcha;
+    document.getElementById('captchaInput').value = '';
+    document.getElementById('captchaInput').classList.remove('is-invalid');
+    document.getElementById('captchaError').classList.remove('show');
+  }
+  renderCaptcha();
+  document.getElementById('captchaRefresh').addEventListener('click', renderCaptcha);
+
+  // ---- Contact Form Handler ----
+  function handleContactSubmit(e) {
+    e.preventDefault();
+    document.querySelectorAll('.invalid-feedback-custom').forEach(el => el.classList.remove('show'));
+    document.querySelectorAll('.form-control-glass, .captcha-input').forEach(el => el.classList.remove('is-invalid'));
+    document.getElementById('formStatus').innerHTML = '';
+    let isValid = true;
+    const name = document.getElementById('contactName').value.trim();
+    if (!name) { document.getElementById('nameError').classList.add('show'); document.getElementById('contactName').classList.add('is-invalid'); isValid = false; }
+    const email = document.getElementById('contactEmail').value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailPattern.test(email)) { document.getElementById('emailError').classList.add('show'); document.getElementById('contactEmail').classList.add('is-invalid'); isValid = false; }
+    const message = document.getElementById('contactMessage').value.trim();
+    if (!message) { document.getElementById('messageError').classList.add('show'); document.getElementById('contactMessage').classList.add('is-invalid'); isValid = false; }
+    const captchaInput = document.getElementById('captchaInput').value.trim().toUpperCase();
+    if (captchaInput !== currentCaptcha) { document.getElementById('captchaError').classList.add('show'); document.getElementById('captchaInput').classList.add('is-invalid'); isValid = false; renderCaptcha(); }
+    if (!isValid) { document.getElementById('formStatus').innerHTML = '<span style="color:#f87171;">⚠️ Please fix the errors above.</span>'; return false; }
+    document.getElementById('formStatus').innerHTML = '<span style="color:#34d399;">✅ Message sent successfully!</span>';
+    document.getElementById('contactForm').reset();
+    renderCaptcha();
+    return false;
+  }
+
+  // ---- LANGUAGE TRANSLATOR ----
+  const translations = {
+    en: {
+      brand: "Sanika",
+      "nav.home": "Home", "nav.about": "About Me", "nav.skills": "Skills", "nav.projects": "Projects",
+      "nav.education": "Education", "nav.certificates": "Certificates", "nav.resume": "Resume", "nav.contact": "Contact",
+      "hero.welcome": "👋 Welcome to my portfolio", "hero.i_am": "I'm", "hero.name": "Sanika Babar",
+      "hero.desc": "Computer Engineering student passionate about web development, programming, and building innovative digital solutions.",
+      "hero.hire_me": "Hire Me", "hero.view_resume": "View Resume",
+      "about.title": "About", "about.me": "Me", "about.sub": "Know me better",
+      "about.heading": "Computer Engineering Student",
+      "about.desc": "I am Sanika Ramesh Babar — a passionate diploma student with a strong foundation in web development, programming, and problem-solving. I love crafting clean, responsive interfaces and enjoy collaborating on projects that make a real impact.",
+      "about.edu1": "Diploma in CO", "about.edu1_date": "2023 – 2026",
+      "about.location": "Maharashtra, India", "about.city": "Solapur",
+      "skills.title": "My", "skills.skills": "Skills", "skills.sub": "Frontend Technologies",
+      "skills.core": "Core Frontend", "skills.html": "HTML5", "skills.css": "CSS3", "skills.js": "JavaScript",
+      "skills.frameworks": "Frameworks & Tools", "skills.bootstrap": "Bootstrap 5",
+      "skills.responsive": "Responsive Web Design", "skills.git": "Git & GitHub",
+      "projects.title": "My", "projects.projects": "Projects", "projects.sub": "Some of my work",
+      "projects.p1_title": "Student Registration", "projects.p1_desc": "HTML, CSS, JS with local storage",
+      "projects.p2_title": "Simple Calculator", "projects.p2_desc": "Interactive calculator with history",
+      "projects.p3_title": "Discount Calculator", "projects.p3_desc": "Percentage & fixed discount logic",
+      "projects.view": "View", "projects.code": "Code",
+      "education.title": "My", "education.education": "Education", "education.sub": "Academic journey",
+      "edu.ssc": "SSC", "edu.ssc_std": "10th Standard", "edu.ssc_board": "Maharashtra State Board",
+      "edu.diploma": "Diploma", "edu.dip1": "1st Year", "edu.dip1_branch": "Computer Engineering",
+      "edu.dip2": "2nd Year", "edu.dip2_branch": "Computer Engineering",
+      "edu.dip3": "3rd Year", "edu.dip3_branch": "Computer Engineering", "edu.pursuing": "Pursuing",
+      "cert.title": "My", "cert.certificates": "Certificates", "cert.sub": "Click to preview",
+      "cert.c1_title": "AI Workshop", "cert.c1_desc": "Completed hands-on AI fundamentals workshop.",
+      "cert.c2_title": "Programming in C", "cert.c2_desc": "Certified in C programming with data structures.",
+      "cert.c3_title": "Mathematics 1st Prize", "cert.c3_desc": "Won 1st prize in state-level math competition.",
+      "cert.view": "View", "cert.download": "Download",
+      "resume.title": "My", "resume.resume": "Resume", "resume.sub": "View or download my resume",
+      "resume.name": "Sanika Babar · Resume", "resume.degree": "Diploma in Computer Engineering",
+      "resume.view": "View", "resume.download": "Download Resume PDF",
+      "resume.modal_title": "Resume Preview", "resume.download_pdf": "Download PDF",
+      "contact.title": "Contact", "contact.me": "me", "contact.sub": "Let's work together",
+      "contact.info": "Contact Info", "contact.address": "A/P-Dongargaon, Tal-Sangola, Solapur",
+      "contact.name_placeholder": "Your Name", "contact.email_placeholder": "Your Email",
+      "contact.subject_placeholder": "Subject", "contact.message_placeholder": "Your Message",
+      "contact.name_error": "Please enter your name.", "contact.email_error": "Please enter a valid email.",
+      "contact.message_error": "Please enter your message.", "contact.captcha_label": "Verify you're human:",
+      "contact.captcha_placeholder": "Enter code", "contact.captcha_error": "Incorrect CAPTCHA. Please try again.",
+      "contact.send": "Send Message",
+      "footer.brand": "Sanika Babar",
+      "footer.desc": "Computer Engineering student passionate about web development, programming, and building innovative digital solutions.",
+      "footer.quick_links": "Quick Links", "footer.get_in_touch": "Get In Touch",
+      "footer.copyright": "© 2026 <strong>Sanika Babar</strong>. All rights reserved.",
+      "footer.made_with": "Made with <i class=\"bi bi-heart-fill\" style=\"color:var(--accent);\"></i> by Sanika",
+      "whatsapp.tooltip": "Chat with Me"
+    },
+    hi: {
+      brand: "सानिका", "nav.home": "होम", "nav.about": "मेरे बारे में", "nav.skills": "कौशल", "nav.projects": "प्रोजेक्ट्स",
+      "nav.education": "शिक्षा", "nav.certificates": "प्रमाणपत्र", "nav.resume": "बायोडाटा", "nav.contact": "संपर्क",
+      "hero.welcome": "👋 मेरे पोर्टफोलियो में आपका स्वागत है", "hero.i_am": "मैं", "hero.name": "सानिका बाबर",
+      "hero.desc": "कंप्यूटर इंजीनियरिंग की छात्रा, वेब डेवलपमेंट, प्रोग्रामिंग और नवीन डिजिटल समाधान बनाने के लिए उत्साहित।",
+      "hero.hire_me": "मुझे काम पर रखें", "hero.view_resume": "बायोडाटा देखें",
+      "about.title": "मेरे", "about.me": "बारे में", "about.sub": "मुझे बेहतर जानें",
+      "about.heading": "कंप्यूटर इंजीनियरिंग छात्रा",
+      "about.desc": "मैं सानिका रमेश बाबर एक भावुक डिप्लोमा छात्रा हूं जिसकी वेब डेवलपमेंट, प्रोग्रामिंग और समस्या-समाधान में मजबूत नींव है। मुझे साफ, प्रतिक्रियाशील इंटरफेस बनाना और ऐसी परियोजनाओं पर सहयोग करना पसंद है जो वास्तविक प्रभाव डालती हैं।",
+      "about.edu1": "कंप्यूटर इंजीनियरिंग डिप्लोमा", "about.edu1_date": "२०२३ – २०२६",
+      "about.location": "महाराष्ट्र, भारत", "about.city": "सोलापुर",
+      "skills.title": "मेरे", "skills.skills": "कौशल", "skills.sub": "फ्रंटएंड तकनीकें",
+      "skills.core": "मुख्य फ्रंटएंड", "skills.html": "HTML5", "skills.css": "CSS3", "skills.js": "JavaScript",
+      "skills.frameworks": "फ्रेमवर्क और टूल्स", "skills.bootstrap": "Bootstrap 5",
+      "skills.responsive": "प्रतिक्रियाशील वेब डिज़ाइन", "skills.git": "Git और GitHub",
+      "projects.title": "मेरे", "projects.projects": "प्रोजेक्ट्स", "projects.sub": "मेरे कुछ काम",
+      "projects.p1_title": "छात्र पंजीकरण", "projects.p1_desc": "HTML, CSS, JS स्थानीय भंडारण के साथ",
+      "projects.p2_title": "सरल कैलकुलेटर", "projects.p2_desc": "इतिहास के साथ इंटरैक्टिव कैलकुलेटर",
+      "projects.p3_title": "छूट कैलकुलेटर", "projects.p3_desc": "प्रतिशत और निश्चित छूट लॉजिक",
+      "projects.view": "देखें", "projects.code": "कोड",
+      "education.title": "मेरी", "education.education": "शिक्षा", "education.sub": "शैक्षणिक यात्रा",
+      "edu.ssc": "एसएससी", "edu.ssc_std": "१०वीं", "edu.ssc_board": "महाराष्ट्र राज्य बोर्ड",
+      "edu.diploma": "डिप्लोमा", "edu.dip1": "प्रथम वर्ष", "edu.dip1_branch": "कंप्यूटर इंजीनियरिंग",
+      "edu.dip2": "द्वितीय वर्ष", "edu.dip2_branch": "कंप्यूटर इंजीनियरिंग",
+      "edu.dip3": "तृतीय वर्ष", "edu.dip3_branch": "कंप्यूटर इंजीनियरिंग", "edu.pursuing": "जारी",
+      "cert.title": "मेरे", "cert.certificates": "प्रमाणपत्र", "cert.sub": "पूर्वावलोकन के लिए क्लिक करें",
+      "cert.c1_title": "AI कार्यशाला", "cert.c1_desc": "AI मूलभूत कार्यशाला पूरी की।",
+      "cert.c2_title": "C प्रोग्रामिंग", "cert.c2_desc": "डेटा संरचनाओं के साथ C प्रोग्रामिंग में प्रमाणित।",
+      "cert.c3_title": "गणित प्रथम पुरस्कार", "cert.c3_desc": "राज्य स्तरीय गणित प्रतियोगिता में प्रथम पुरस्कार।",
+      "cert.view": "देखें", "cert.download": "डाउनलोड",
+      "resume.title": "मेरा", "resume.resume": "बायोडाटा", "resume.sub": "मेरा बायोडाटा देखें या डाउनलोड करें",
+      "resume.name": "सानिका बाबर · बायोडाटा", "resume.degree": "कंप्यूटर इंजीनियरिंग डिप्लोमा",
+      "resume.view": "देखें", "resume.download": "बायोडाटा डाउनलोड करें",
+      "resume.modal_title": "बायोडाटा पूर्वावलोकन", "resume.download_pdf": "PDF डाउनलोड करें",
+      "contact.title": "संपर्क", "contact.me": "करें", "contact.sub": "आइए साथ काम करें",
+      "contact.info": "संपर्क जानकारी", "contact.address": "ए/पी-डोंगरगाँव, ताल-सांगोला, सोलापुर",
+      "contact.name_placeholder": "आपका नाम", "contact.email_placeholder": "आपका ईमेल",
+      "contact.subject_placeholder": "विषय", "contact.message_placeholder": "आपका संदेश",
+      "contact.name_error": "कृपया अपना नाम दर्ज करें।", "contact.email_error": "कृपया एक मान्य ईमेल दर्ज करें।",
+      "contact.message_error": "कृपया अपना संदेश दर्ज करें।", "contact.captcha_label": "सत्यापित करें कि आप मानव हैं:",
+      "contact.captcha_placeholder": "कोड दर्ज करें", "contact.captcha_error": "गलत CAPTCHA। कृपया पुनः प्रयास करें।",
+      "contact.send": "संदेश भेजें",
+      "footer.brand": "सानिका बाबर",
+      "footer.desc": "कंप्यूटर इंजीनियरिंग की छात्रा, वेब डेवलपमेंट, प्रोग्रामिंग और नवीन डिजिटल समाधान बनाने के लिए उत्साहित।",
+      "footer.quick_links": "त्वरित लिंक", "footer.get_in_touch": "संपर्क करें",
+      "footer.copyright": "© २०२६ <strong>सानिका बाबर</strong>। सर्वाधिकार सुरक्षित।",
+      "footer.made_with": "सानिका द्वारा <i class=\"bi bi-heart-fill\" style=\"color:var(--accent);\"></i> के साथ बनाया गया",
+      "whatsapp.tooltip": "मुझसे बात करें"
+    },
+    mr: {
+      brand: "सानिका", "nav.home": "मुख्यपृष्ठ", "nav.about": "माझ्याबद्दल", "nav.skills": "कौशल्ये", "nav.projects": "प्रकल्प",
+      "nav.education": "शिक्षण", "nav.certificates": "प्रमाणपत्रे", "nav.resume": "बायोडाटा", "nav.contact": "संपर्क",
+      "hero.welcome": "👋 माझ्या पोर्टफोलिओमध्ये आपले स्वागत आहे", "hero.i_am": "मी", "hero.name": "सानिका बाबर",
+      "hero.desc": "संगणक अभियांत्रिकी विद्यार्थिनी, वेब विकास, प्रोग्रामिंग आणि नाविन्यपूर्ण डिजिटल उपाय तयार करण्यासाठी उत्साही.",
+      "hero.hire_me": "मला नोकरी द्या", "hero.view_resume": "बायोडाटा पहा",
+      "about.title": "माझ्याबद्दल", "about.me": "", "about.sub": "मला अधिक चांगल्या प्रकारे जाणून घ्या",
+      "about.heading": "संगणक अभियांत्रिकी विद्यार्थिनी",
+      "about.desc": "मी सानिका रमेश बाबर ही एक उत्साही डिप्लोमा विद्यार्थिनी आहे ज्याचा वेब विकास, प्रोग्रामिंग आणि समस्या-निराकरणात मजबूत पाया आहे. मला स्वच्छ, प्रतिसादात्मक इंटरफेस तयार करणे आणि वास्तविक परिणाम देणाऱ्या प्रकल्पांवर सहयोग करणे आवडते.",
+      "about.edu1": "संगणक अभियांत्रिकी डिप्लोमा", "about.edu1_date": "२०२३ – २०२६",
+      "about.location": "महाराष्ट्र, भारत", "about.city": "सोलापूर",
+      "skills.title": "माझी", "skills.skills": "कौशल्ये", "skills.sub": "फ्रंटएंड तंत्रज्ञान",
+      "skills.core": "मुख्य फ्रंटएंड", "skills.html": "HTML5", "skills.css": "CSS3", "skills.js": "JavaScript",
+      "skills.frameworks": "फ्रेमवर्क आणि साधने", "skills.bootstrap": "Bootstrap 5",
+      "skills.responsive": "प्रतिसादात्मक वेब डिझाइन", "skills.git": "Git आणि GitHub",
+      "projects.title": "माझे", "projects.projects": "प्रकल्प", "projects.sub": "माझे काही काम",
+      "projects.p1_title": "विद्यार्थी नोंदणी", "projects.p1_desc": "HTML, CSS, JS स्थानिक स्टोरेजसह",
+      "projects.p2_title": "साधी कॅल्क्युलेटर", "projects.p2_desc": "इतिहासासह परस्परसंवादी कॅल्क्युलेटर",
+      "projects.p3_title": "सवलत कॅल्क्युलेटर", "projects.p3_desc": "टक्केवारी आणि निश्चित सवलत लॉजिक",
+      "projects.view": "पहा", "projects.code": "कोड",
+      "education.title": "माझे", "education.education": "शिक्षण", "education.sub": "शैक्षणिक प्रवास",
+      "edu.ssc": "एसएससी", "edu.ssc_std": "१०वी", "edu.ssc_board": "महाराष्ट्र राज्य मंडळ",
+      "edu.diploma": "डिप्लोमा", "edu.dip1": "प्रथम वर्ष", "edu.dip1_branch": "संगणक अभियांत्रिकी",
+      "edu.dip2": "द्वितीय वर्ष", "edu.dip2_branch": "संगणक अभियांत्रिकी",
+      "edu.dip3": "तृतीय वर्ष", "edu.dip3_branch": "संगणक अभियांत्रिकी", "edu.pursuing": "सुरू आहे",
+      "cert.title": "माझी", "cert.certificates": "प्रमाणपत्रे", "cert.sub": "पूर्वावलोकनासाठी क्लिक करा",
+      "cert.c1_title": "AI कार्यशाळा", "cert.c1_desc": "AI मूलभूत कार्यशाळा पूर्ण केली.",
+      "cert.c2_title": "C प्रोग्रामिंग", "cert.c2_desc": "डेटा स्ट्रक्चर्ससह C प्रोग्रामिंगमध्ये प्रमाणित.",
+      "cert.c3_title": "गणित प्रथम पारितोषिक", "cert.c3_desc": "राज्य स्तरीय गणित स्पर्धेत प्रथम पारितोषिक.",
+      "cert.view": "पहा", "cert.download": "डाउनलोड",
+      "resume.title": "माझा", "resume.resume": "बायोडाटा", "resume.sub": "माझा बायोडाटा पहा किंवा डाउनलोड करा",
+      "resume.name": "सानिका बाबर · बायोडाटा", "resume.degree": "संगणक अभियांत्रिकी डिप्लोमा",
+      "resume.view": "पहा", "resume.download": "बायोडाटा डाउनलोड करा",
+      "resume.modal_title": "बायोडाटा पूर्वावलोकन", "resume.download_pdf": "PDF डाउनलोड करा",
+      "contact.title": "संपर्क", "contact.me": "करा", "contact.sub": "एकत्र काम करूया",
+      "contact.info": "संपर्क माहिती", "contact.address": "ए/पी-डोंगरगाव, ता-सांगोला, सोलापूर",
+      "contact.name_placeholder": "आपले नाव", "contact.email_placeholder": "आपला ईमेल",
+      "contact.subject_placeholder": "विषय", "contact.message_placeholder": "आपला संदेश",
+      "contact.name_error": "कृपया आपले नाव प्रविष्ट करा.", "contact.email_error": "कृपया वैध ईमेल प्रविष्ट करा.",
+      "contact.message_error": "कृपया आपला संदेश प्रविष्ट करा.", "contact.captcha_label": "सत्यापित करा की आपण मानव आहात:",
+      "contact.captcha_placeholder": "कोड प्रविष्ट करा", "contact.captcha_error": "चुकीचा CAPTCHA. कृपया पुन्हा प्रयत्न करा.",
+      "contact.send": "संदेश पाठवा",
+      "footer.brand": "सानिका बाबर",
+      "footer.desc": "संगणक अभियांत्रिकी विद्यार्थिनी, वेब विकास, प्रोग्रामिंग आणि नाविन्यपूर्ण डिजिटल उपाय तयार करण्यासाठी उत्साही.",
+      "footer.quick_links": "द्रुत दुवे", "footer.get_in_touch": "संपर्क साधा",
+      "footer.copyright": "© २०२६ <strong>सानिका बाबर</strong>. सर्व हक्क राखीव.",
+      "footer.made_with": "सानिका द्वारे <i class=\"bi bi-heart-fill\" style=\"color:var(--accent);\"></i> सह बनवले",
+      "whatsapp.tooltip": "माझ्याशी बोला"
+    }
+  };
+
+  function applyLanguage(lang) {
+    const elements = document.querySelectorAll('[data-i18n]');
+    elements.forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key]) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (translations[lang] && translations[lang][key]) {
+        el.placeholder = translations[lang][key];
+      }
+    });
+    const brand = document.querySelector('.navbar-brand');
+    if (brand) {
+      const span = brand.querySelector('span');
+      if (span) span.textContent = translations[lang]?.brand || 'Sanika';
+    }
+  }
+
+  document.getElementById('langSelect').addEventListener('change', function() {
+    applyLanguage(this.value);
+  });
+
+  // ---- Prevent modal triggers from causing page jumps ----
+  document.querySelectorAll('[data-bs-toggle="modal"]').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+    });
+  });
+
+  console.log('✅ Portfolio fully fixed and polished!');
+</script>
+</body>
+</html>
